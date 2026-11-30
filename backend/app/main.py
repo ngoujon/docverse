@@ -57,6 +57,9 @@ app.add_middleware(
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
+    # The mobile app calls the API from another origin and reads the file
+    # name of an exported conversation from this header.
+    expose_headers=["Content-Disposition"],
 )
 
 

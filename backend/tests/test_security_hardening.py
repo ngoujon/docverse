@@ -271,3 +271,16 @@ def test_config_refuses_to_boot_on_a_weak_secret_key(weak, monkeypatch):
     # Leave the module in its normal state for the rest of the session.
     monkeypatch.undo()
     importlib.reload(importlib.import_module("app.config"))
+
+
+# --- Mobile app (cross-origin client) ---------------------------------------
+
+def test_cross_origin_client_can_read_the_exported_file_name(client):
+    """The Android / iOS app is served from its own local origin: without
+    this, the browser hides Content-Disposition from it and every export
+    falls back to a generic file name."""
+    res = client.get("/api/auth/oauth/providers", headers={"Origin": "capacitor://localhost"})
+
+    assert res.status_code == 200
+    assert res.headers["access-control-allow-origin"] == "*"
+    assert "content-disposition" in res.headers["access-control-expose-headers"].lower()
