@@ -373,7 +373,7 @@ export default function AIUsageExplorer() {
             </ul>
           )}
 
-          <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+          <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
             {/* Weekday x hour heatmap: when the peaks happen. */}
             <div>
               <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">

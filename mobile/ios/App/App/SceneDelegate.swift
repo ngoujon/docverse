@@ -24,12 +24,18 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 }
 
 /// The web page does not cover the whole screen: the status bar, the home
-/// indicator and the space behind the keyboard stay native. The app has its
-/// own light/dark switch, independent from the system's, so those areas
-/// follow the page's background colour instead of the system appearance -
-/// and the status bar text and the keyboard follow with them.
+/// indicator and the space behind the keyboard stay native. The page follows
+/// the phone's light/dark setting but also has its own switch, so those
+/// areas take the page's background colour, and the status bar text the
+/// matching contrast. The window's own appearance is left alone: forcing
+/// it would hide the phone's setting from the page.
 final class AppViewController: CAPBridgeViewController {
     private var pageColorObservation: NSKeyValueObservation?
+    private var pageIsDark = false
+
+    override var preferredStatusBarStyle: UIStatusBarStyle {
+        return pageIsDark ? .lightContent : .darkContent
+    }
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -42,11 +48,10 @@ final class AppViewController: CAPBridgeViewController {
         guard let color = color, let webView = webView else { return }
         webView.backgroundColor = color
         webView.scrollView.backgroundColor = color
-        guard let window = view.window else { return }
-        window.backgroundColor = color
+        view.window?.backgroundColor = color
         var white: CGFloat = 1
         color.getWhite(&white, alpha: nil)
-        let style: UIUserInterfaceStyle = white < 0.5 ? .dark : .light
-        if window.overrideUserInterfaceStyle != style { window.overrideUserInterfaceStyle = style }
+        pageIsDark = white < 0.5
+        setNeedsStatusBarAppearanceUpdate()
     }
 }

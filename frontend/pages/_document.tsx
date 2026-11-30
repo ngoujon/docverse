@@ -121,7 +121,7 @@ export default class DocverseDocument extends Document<Props> {
     const pageTitle = title || DEFAULT_TITLE;
 
     return (
-      <Html lang="fr">
+      <Html lang="fr" className={NATIVE_APP ? "native-app" : undefined}>
         <Head>
           <meta name="theme-color" content="#ffffff" />
 

@@ -52,6 +52,16 @@ body,
   height: 100%;
 }
 
+/* Mobile app: a page never slides sideways. Whatever is wider than the
+   screen scrolls inside its own box (tables, charts) or is cut off.
+   "clip" rather than "hidden": it does not turn <body> into a scroll
+   container, so vertical scrolling and sticky headers are unaffected. */
+html.native-app,
+html.native-app body {
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+}
+
 body {
   font-family:
     "Inter Variable",
