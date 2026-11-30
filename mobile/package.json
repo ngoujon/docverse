@@ -1,0 +1,24 @@
+{
+  "name": "docverse-mobile",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Applications Android et iOS de Docverse (Capacitor) : le front de ../frontend, embarque dans l'app.",
+  "scripts": {
+    "build:web": "cd ../frontend && VITE_NATIVE_APP=1 npx next build --webpack && rm -rf ../mobile/www && mv out ../mobile/www",
+    "build": "npm run build:web && cap sync",
+    "ios": "cap open ios",
+    "android": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.6.3",
+    "@capacitor/assets": "4.0.0",
+    "@capacitor/browser": "8.0.5",
+    "@capacitor/cli": "8.6.3",
+    "@capacitor/core": "8.6.3",
+    "@capacitor/filesystem": "8.1.6",
+    "@capacitor/ios": "8.6.3",
+    "@capacitor/keyboard": "8.0.6",
+    "@capacitor/share": "8.0.3",
+    "@capacitor/splash-screen": "8.0.2"
+  }
+}

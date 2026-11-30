@@ -6,6 +6,7 @@ import { api, errorMessage } from "../../api/client";
 import { formatBytes } from "../../utils/format";
 import Modal from "../ui/Modal";
 import { Badge, ProgressBar } from "../ui/controls";
+import { publicOrigin } from "../../native";
 import type { Space, ShareLink, SpaceMember, SpaceStats } from "../../types";
 
 interface Props {
@@ -176,7 +177,7 @@ export default function SpaceSharingPanel({ open, space, onClose }: Props) {
   };
 
   const copyLink = async (id: string) => {
-    const url = `${window.location.origin}/share/${id}`;
+    const url = `${publicOrigin()}/share/${id}`;
     try {
       await navigator.clipboard.writeText(url);
     } catch {

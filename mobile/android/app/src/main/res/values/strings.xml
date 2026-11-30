@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Docverse</string>
+    <string name="title_activity_main">Docverse</string>
+    <string name="package_name">fr.docverse.app</string>
+    <string name="custom_url_scheme">fr.docverse.app</string>
+</resources>

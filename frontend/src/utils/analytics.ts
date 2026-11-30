@@ -7,10 +7,13 @@
  * workspace app, whose paths carry space identifiers.
  */
 
+import { NATIVE_APP } from "../native";
+
 const ENDPOINT: string = process.env.VITE_ANALYTICS_ENDPOINT || "";
 const SITE_KEY: string = process.env.VITE_ANALYTICS_SITE_KEY || "";
 
-export const analyticsEnabled = Boolean(ENDPOINT && SITE_KEY);
+// The mobile app has no marketing pages to measure: never enabled there.
+export const analyticsEnabled = !NATIVE_APP && Boolean(ENDPOINT && SITE_KEY);
 
 const CONSENT_KEY = "hyaides:analytics-consent";
 const SESSION_KEY = "hyaides:analytics-session";

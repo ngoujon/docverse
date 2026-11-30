@@ -29,6 +29,7 @@ import type {
   User,
   VectorGraph,
 } from "../types";
+import { API_BASE, NATIVE_APP } from "../native";
 import { getUserToken } from "./storage";
 
 /**
@@ -38,7 +39,7 @@ import { getUserToken } from "./storage";
  * carrying the backend's human-readable `detail`.
  */
 
-const BASE = "/api";
+const BASE = API_BASE;
 
 export class UnauthorizedError extends Error {
   constructor(message = "Accès non autorisé") {
@@ -313,7 +314,7 @@ export const api = {
     const match = disposition.match(/filename="([^"]+)"/);
     const filename = match ? match[1] : `${filenameFallback}.${format}`;
 
-    downloadBlob(await res.blob(), filename);
+    await downloadBlob(await res.blob(), filename);
   },
 
   // --- Documents ------------------------------------------------------
@@ -360,8 +361,13 @@ export const api = {
   },
 };
 
-/** Triggers a browser download of `blob` under `filename`. */
-export function downloadBlob(blob: Blob, filename: string): void {
+/** Triggers a browser download of `blob` under `filename` (in the mobile
+ * app, where a WebView can't download: the system share sheet). */
+export async function downloadBlob(blob: Blob, filename: string): Promise<void> {
+  if (NATIVE_APP) {
+    const { shareBlob } = await import("../nativeFiles");
+    return shareBlob(blob, filename);
+  }
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;

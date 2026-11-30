@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { api } from "../../api/client";
+import { NATIVE_APP } from "../../native";
 import type { OAuthProvider } from "../../types";
 
 function GoogleIcon() {
@@ -64,6 +65,9 @@ export default function SsoButtons({ next }: { next: string }) {
   const [enabled, setEnabled] = useState<Record<OAuthProvider, boolean> | null>(null);
 
   useEffect(() => {
+    // Not in the mobile app: the provider redirects back to the website,
+    // which would leave the app without signing it in.
+    if (NATIVE_APP) return;
     api
       .oauthProviders()
       .then(setEnabled)

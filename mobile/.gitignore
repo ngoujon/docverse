@@ -1,0 +1,3 @@
+node_modules/
+# Front compile pour l'app (npm run build) : regenere a chaque build.
+www/

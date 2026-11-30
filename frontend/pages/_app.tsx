@@ -7,6 +7,7 @@ import "../src/i18n";
 import App from "../src/App";
 import ProtectedRoute from "../src/components/layout/ProtectedRoute";
 import { AuthProvider } from "../src/hooks/useAuth";
+import { NATIVE_APP } from "../src/native";
 import type { AppPage } from "../src/pageKinds";
 
 // Signed-in workspace split out of the main bundle: a visitor landing on
@@ -19,7 +20,12 @@ export default function DocverseApp({ Component, pageProps }: AppProps) {
     <>
       <Head>
         <meta charSet="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        {/* In the mobile app, maximum-scale stops iOS from zooming into the
+            page each time a form field gets the focus. */}
+        <meta
+          name="viewport"
+          content={`width=device-width, initial-scale=1.0${NATIVE_APP ? ", maximum-scale=1.0" : ""}`}
+        />
       </Head>
       <AuthProvider>
         <App clientOnly={Page.clientOnly}>

@@ -162,7 +162,7 @@ export function GdprCard({ userId }: { userId: string }) {
     run(async () => {
       const data = await api.exportAccount();
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-      downloadBlob(blob, `${BRAND.name.toLowerCase()}-export-${userId}.json`);
+      await downloadBlob(blob, `${BRAND.name.toLowerCase()}-export-${userId}.json`);
     });
 
   return (

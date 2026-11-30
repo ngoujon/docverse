@@ -1,0 +1,18 @@
+{
+  "appId": "fr.docverse.app",
+  "appName": "Docverse",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "always"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": true,
+      "launchShowDuration": 600,
+      "backgroundColor": "#ffffff"
+    },
+    "Keyboard": {
+      "resize": "native"
+    }
+  }
+}

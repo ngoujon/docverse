@@ -1,5 +1,6 @@
 import Document, { Head, Html, Main, NextScript, type DocumentContext, type DocumentInitialProps } from "next/document";
 import { HeadSinkContext, type HeadSink } from "../src/headSink";
+import { NATIVE_APP } from "../src/native";
 
 /** Public origin of the deployment (canonical/OG URLs), taken from
  * SITE_ORIGIN or VITE_BRAND_DOMAIN at build time - never hardcoded. */
@@ -169,13 +170,16 @@ export default class DocverseDocument extends Document<Props> {
               <script key={`site-${i}`} type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(data) }} />
             ))}
           {/* Mesure d'audience SEO Monitor (exemptee de consentement, voir /confidentialite/). */}
-          {/* eslint-disable-next-line @next/next/no-sync-scripts */}
-          <script
-            defer
-            src="https://vps-3962b7dc.vps.ovh.net/seo-monitor/p/s.js"
-            data-site="24va3yh9"
-            data-mode="cookie"
-          />
+          {/* Website only: the mobile app loads no remote script. */}
+          {!NATIVE_APP && (
+            // eslint-disable-next-line @next/next/no-sync-scripts
+            <script
+              defer
+              src="https://vps-3962b7dc.vps.ovh.net/seo-monitor/p/s.js"
+              data-site="24va3yh9"
+              data-mode="cookie"
+            />
+          )}
           {/* Per-route structured data (e.g. FaqPage's FAQPage schema).
               data-prerendered lets useJsonLd reuse these after hydration
               instead of appending a duplicate. */}

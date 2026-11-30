@@ -17,6 +17,8 @@ import SpaceSharingPanel from "../../components/workspace/SpaceSharingPanel";
 import VectorGraphOverlay from "../../components/workspace/VectorGraphOverlay";
 import ConfirmDialog from "../../components/ui/ConfirmDialog";
 import { pageTitle } from "../../brand";
+import { NATIVE_APP, apiUrl } from "../../native";
+import { openExternal } from "../../nativeFiles";
 
 /** What the confirmation dialog is about to delete. */
 type PendingDelete = { kind: "space" | "conversation" | "document"; id: string } | null;
@@ -328,7 +330,20 @@ export default function WorkspaceApp() {
     if (doc.doc_type === "url") {
       // Only real web links: a stored "javascript:" URL must never run here.
       if (doc.source_url && /^https?:\/\//i.test(doc.source_url)) {
-        window.open(doc.source_url, "_blank", "noopener,noreferrer");
+        if (NATIVE_APP) await openExternal(doc.source_url);
+        else window.open(doc.source_url, "_blank", "noopener,noreferrer");
+      }
+      return;
+    }
+    if (NATIVE_APP) {
+      // No tabs in the app: the file opens in the in-app browser.
+      try {
+        const { url } = await api.documentViewLink(doc.id, shareToken);
+        if (!url.startsWith("/api/documents/")) throw new Error("Lien inattendu");
+        await openExternal(apiUrl(url));
+      } catch (err) {
+        console.error("Echec de l'ouverture du document", err);
+        window.alert(t("app.documents.viewError"));
       }
       return;
     }

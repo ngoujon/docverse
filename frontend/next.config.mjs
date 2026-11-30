@@ -15,6 +15,9 @@ const PUBLIC_ENV = [
   "VITE_LEGAL_DIRECTOR",
   "VITE_ANALYTICS_ENDPOINT",
   "VITE_ANALYTICS_SITE_KEY",
+  // Mobile app build only (mobile/, src/native.ts).
+  "VITE_NATIVE_APP",
+  "VITE_API_BASE",
 ];
 
 /** @type {(phase: string) => import("next").NextConfig} */
